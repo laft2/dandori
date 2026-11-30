@@ -24,6 +24,10 @@ const FONT_SIZES = [
   { label: "特大", px: 19 },
 ];
 
+function isImeComposing(e: React.KeyboardEvent): boolean {
+  return e.nativeEvent.isComposing || e.keyCode === 229;
+}
+
 function todayStr(): string {
   const d = new Date();
   const y = d.getFullYear();
@@ -261,6 +265,7 @@ export function App() {
   // グローバルショートカット
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.isComposing || e.keyCode === 229) return;
       const el = document.activeElement;
       const typing =
         el instanceof HTMLInputElement ||
@@ -623,6 +628,7 @@ export function App() {
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
                   onKeyDown={(e) => {
+                    if (isImeComposing(e)) return;
                     if (e.key === "Enter") handleAdd();
                     if (e.key === "Escape") e.currentTarget.blur();
                   }}
@@ -657,6 +663,7 @@ export function App() {
                     value={queueQuery}
                     onChange={(e) => setQueueQuery(e.target.value)}
                     onKeyDown={(e) => {
+                      if (isImeComposing(e)) return;
                       if (e.key === "Escape") {
                         setQueueQuery("");
                         setShowQueueSearch(false);
@@ -1533,6 +1540,7 @@ function DetailPanel({
         onChange={(e) => setTitle(e.target.value)}
         onBlur={commitTitle}
         onKeyDown={(e) => {
+          if (isImeComposing(e)) return;
           if (e.key === "Enter") e.currentTarget.blur();
         }}
         className="w-full text-lg font-semibold border dd-border rounded-md px-2 py-1 mb-4 outline-none"
@@ -1582,6 +1590,7 @@ function DetailPanel({
         value={newUrl}
         onChange={(e) => setNewUrl(e.target.value)}
         onKeyDown={(e) => {
+          if (isImeComposing(e)) return;
           if (e.key === "Enter") addUrl();
         }}
         placeholder="URLを貼り付けてEnter"
@@ -1618,6 +1627,7 @@ function DetailPanel({
           onChange={(e) => setMemo(e.target.value)}
           onBlur={commitMemo}
           onKeyDown={(e) => {
+            if (isImeComposing(e)) return;
             if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
               e.preventDefault();
               commitMemo();
