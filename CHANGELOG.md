@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/laft2/dandori/compare/v0.2.1...v0.2.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* ignore Enter/Escape during IME composition (closes [#3](https://github.com/laft2/dandori/issues/3)) ([6d3e92e](https://github.com/laft2/dandori/commit/6d3e92e55bfd721f57dccb9864c28ca0e41ade77))
+
 ## [0.2.1](https://github.com/laft2/dandori/compare/v0.2.0...v0.2.1) (2026-11-22)
 
 
